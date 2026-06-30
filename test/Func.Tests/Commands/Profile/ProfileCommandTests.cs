@@ -346,6 +346,19 @@ public sealed class ProfileCommandTests : IDisposable
             return Task.CompletedTask;
         }
 
+        public Task WriteAllTextAtomicAsync(string path, string contents, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            WriteAllText(path, contents);
+            return Task.CompletedTask;
+        }
+
+        public Task EnsureDirectoryExistsAsync(string path, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.CompletedTask;
+        }
+
         public void WriteAllText(string path, string contents)
             => _files[path] = contents;
 
